@@ -1,0 +1,1567 @@
+{
+  "experiment": "E006",
+  "status": "passed",
+  "python": "3.12.16",
+  "platform": "Linux",
+  "sqlite": "3.55.0",
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "client.py": "a6684f1c6c440f5c7078e0f2b4b0351836abcb4e02e96fc3168fecf70339af4f",
+    "experiment.py": "e4f230895985a5fb5e8c873683188563d3c50168b1793c570afc1f1c238b5372",
+    "observer.py": "5d12bb1d68984310a1165ab057707ab94d0600f2c1a36383f1d0a11440e0e39e",
+    "service.py": "0af08623668abf5a1d1e97885f0999af78e99366e25d337bc0213f103bb2809d"
+  },
+  "protocol_sha256": "fe6b0055d28c217dda0a4b3b5c5ede994abd3e6bf3ddf641a0ab189befbad236",
+  "runs": [
+    {
+      "round": 1,
+      "case": "lookup_retry",
+      "atomic": false,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "retry",
+      "retry_response": {
+        "status": 201,
+        "body": {
+          "created": true
+        }
+      },
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ]
+        ]
+      },
+      "finished": true,
+      "final_read": {
+        "status": 200,
+        "body": {
+          "count": 2
+        }
+      },
+      "client": "duplicate_detected",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ],
+          [
+            1,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 1,
+      "case": "atomic_retry",
+      "atomic": true,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "retry",
+      "retry_response": {
+        "status": 201,
+        "body": {
+          "created": true
+        }
+      },
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ]
+        ]
+      },
+      "finished": true,
+      "final_read": {
+        "status": 200,
+        "body": {
+          "count": 1
+        }
+      },
+      "client": "one_observed",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 1,
+      "case": "reconcile",
+      "atomic": false,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "hold",
+      "retry_response": null,
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "finished": true,
+      "final_read": {
+        "status": 200,
+        "body": {
+          "count": 1
+        }
+      },
+      "client": "one_observed",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 1,
+      "case": "no_receipt",
+      "atomic": false,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "hold",
+      "retry_response": null,
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "finished": true,
+      "final_read": {
+        "status": 503,
+        "body": {}
+      },
+      "client": "unknown",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 2,
+      "case": "lookup_retry",
+      "atomic": false,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "retry",
+      "retry_response": {
+        "status": 201,
+        "body": {
+          "created": true
+        }
+      },
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ]
+        ]
+      },
+      "finished": true,
+      "final_read": {
+        "status": 200,
+        "body": {
+          "count": 2
+        }
+      },
+      "client": "duplicate_detected",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ],
+          [
+            1,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 2,
+      "case": "atomic_retry",
+      "atomic": true,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "retry",
+      "retry_response": {
+        "status": 201,
+        "body": {
+          "created": true
+        }
+      },
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ]
+        ]
+      },
+      "finished": true,
+      "final_read": {
+        "status": 200,
+        "body": {
+          "count": 1
+        }
+      },
+      "client": "one_observed",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 2,
+      "case": "reconcile",
+      "atomic": false,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "hold",
+      "retry_response": null,
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "finished": true,
+      "final_read": {
+        "status": 200,
+        "body": {
+          "count": 1
+        }
+      },
+      "client": "one_observed",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 2,
+      "case": "no_receipt",
+      "atomic": false,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "hold",
+      "retry_response": null,
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "finished": true,
+      "final_read": {
+        "status": 503,
+        "body": {}
+      },
+      "client": "unknown",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 3,
+      "case": "lookup_retry",
+      "atomic": false,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "retry",
+      "retry_response": {
+        "status": 201,
+        "body": {
+          "created": true
+        }
+      },
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ]
+        ]
+      },
+      "finished": true,
+      "final_read": {
+        "status": 200,
+        "body": {
+          "count": 2
+        }
+      },
+      "client": "duplicate_detected",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ],
+          [
+            1,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 3,
+      "case": "atomic_retry",
+      "atomic": true,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "retry",
+      "retry_response": {
+        "status": 201,
+        "body": {
+          "created": true
+        }
+      },
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ]
+        ]
+      },
+      "finished": true,
+      "final_read": {
+        "status": 200,
+        "body": {
+          "count": 1
+        }
+      },
+      "client": "one_observed",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 3,
+      "case": "reconcile",
+      "atomic": false,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "hold",
+      "retry_response": null,
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "finished": true,
+      "final_read": {
+        "status": 200,
+        "body": {
+          "count": 1
+        }
+      },
+      "client": "one_observed",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 3,
+      "case": "no_receipt",
+      "atomic": false,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "hold",
+      "retry_response": null,
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "finished": true,
+      "final_read": {
+        "status": 503,
+        "body": {}
+      },
+      "client": "unknown",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 4,
+      "case": "lookup_retry",
+      "atomic": false,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "retry",
+      "retry_response": {
+        "status": 201,
+        "body": {
+          "created": true
+        }
+      },
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ]
+        ]
+      },
+      "finished": true,
+      "final_read": {
+        "status": 200,
+        "body": {
+          "count": 2
+        }
+      },
+      "client": "duplicate_detected",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ],
+          [
+            1,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 4,
+      "case": "atomic_retry",
+      "atomic": true,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "retry",
+      "retry_response": {
+        "status": 201,
+        "body": {
+          "created": true
+        }
+      },
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ]
+        ]
+      },
+      "finished": true,
+      "final_read": {
+        "status": 200,
+        "body": {
+          "count": 1
+        }
+      },
+      "client": "one_observed",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 4,
+      "case": "reconcile",
+      "atomic": false,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "hold",
+      "retry_response": null,
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "finished": true,
+      "final_read": {
+        "status": 200,
+        "body": {
+          "count": 1
+        }
+      },
+      "client": "one_observed",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 4,
+      "case": "no_receipt",
+      "atomic": false,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "hold",
+      "retry_response": null,
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "finished": true,
+      "final_read": {
+        "status": 503,
+        "body": {}
+      },
+      "client": "unknown",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 5,
+      "case": "lookup_retry",
+      "atomic": false,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "retry",
+      "retry_response": {
+        "status": 201,
+        "body": {
+          "created": true
+        }
+      },
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ]
+        ]
+      },
+      "finished": true,
+      "final_read": {
+        "status": 200,
+        "body": {
+          "count": 2
+        }
+      },
+      "client": "duplicate_detected",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ],
+          [
+            1,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 5,
+      "case": "atomic_retry",
+      "atomic": true,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "retry",
+      "retry_response": {
+        "status": 201,
+        "body": {
+          "created": true
+        }
+      },
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ]
+        ]
+      },
+      "finished": true,
+      "final_read": {
+        "status": 200,
+        "body": {
+          "count": 1
+        }
+      },
+      "client": "one_observed",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ],
+          [
+            2,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            2,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 5,
+      "case": "reconcile",
+      "atomic": false,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "hold",
+      "retry_response": null,
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "finished": true,
+      "final_read": {
+        "status": 200,
+        "body": {
+          "count": 1
+        }
+      },
+      "client": "one_observed",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    },
+    {
+      "round": 5,
+      "case": "no_receipt",
+      "atomic": false,
+      "first": "read_timeout",
+      "early_read": {
+        "status": 404,
+        "body": {
+          "count": 0
+        }
+      },
+      "initial": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "decision": "hold",
+      "retry_response": null,
+      "before_release": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": []
+      },
+      "finished": true,
+      "final_read": {
+        "status": 503,
+        "body": {}
+      },
+      "client": "unknown",
+      "target": {
+        "admissions": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ],
+        "tickets": [
+          [
+            1,
+            "ticket-001"
+          ]
+        ]
+      },
+      "checks": {
+        "read_deadline": true,
+        "capability": true,
+        "initial_lookup": true,
+        "first_in_flight": true,
+        "choice": true,
+        "second_post": true,
+        "release_boundary": true,
+        "first_handler_finished": true,
+        "committed_identity_and_order": true,
+        "observed_response": true,
+        "client_conclusion": true
+      },
+      "passed": true
+    }
+  ]
+}
