@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Should the agent retry? · Curiosity Space</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#142f40;font:17px/1.5 system-ui,sans-serif}
+main{max-width:910px;margin:auto;padding:30px 5%}header,footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #cdc9bb;padding-bottom:14px}header,small,legend{font:bold 12px/1.6 system-ui;letter-spacing:1.2px;color:#116661;text-transform:uppercase}
+h1{font:normal clamp(35px,5vw,52px)/1.08 Georgia,serif;margin:26px 0 14px;letter-spacing:-1px}
+p{margin:8px 0 18px}fieldset{padding:0;border:0;min-width:0;margin:0}legend{padding:0 0 9px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{font:inherit;font-size:16px;text-align:left;background:white;border:1px solid #acbbb6;padding:13px;border-radius:7px;color:inherit;cursor:pointer}
+button:hover{border-color:#116661}button[aria-pressed=true]{background:#0b5957;color:white}
+button:focus-visible,summary:focus-visible{outline:3px solid #b57925;outline-offset:2px}
+article{background:#12293b;color:white;border-radius:10px;padding:22px;margin:18px 0}article small{color:#eed094}
+article p{margin-bottom:0}strong{display:block;font:normal 26px Georgia,serif;margin:6px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-bottom:1px solid #60717c;padding-bottom:12px;margin-bottom:12px}
+.track{font:15px/1.55 system-ui;color:#d1e6ee;margin-top:12px}
+summary{cursor:pointer;color:#0b5957;font-weight:600;padding:8px 0}
+details,footer{font-size:15px}footer{border-top:1px solid #cdc9bb;padding:14px 0;color:#465960;margin-top:15px}
+@media(max-width:560px){.options{grid-template-columns:1fr}button{padding:10px}main{padding-top:18px}strong{font-size:21px}article{padding:16px}header{font-size:11px}article small{letter-spacing:.5px}}
+</style></head>
+<body><main><header><span>Curiosity Space</span><span>Recorded experiment · 01</span></header>
+<h1>Should the agent retry?</h1>
+<p>The service accepts a ticket request. The agent times out, checks the database through the service and finds <b>zero tickets</b>. The original request can still finish. What happens next?</p>
+<fieldset><legend>Choose a scenario</legend><div class="options">
+<button aria-pressed="false">Retry with the same request ID</button>
+<button aria-pressed="false">Retry with the database enforcing one ticket per ID</button>
+<button aria-pressed="false">Wait and check again</button>
+<button aria-pressed="false">Wait and let the final check fail</button>
+</div></fieldset>
+<article role="status" aria-live="polite" aria-atomic="true"><small>Before the decision</small><strong>One request is still in flight.</strong><p>Choose a scenario to compare what the agent can confirm with what the database actually holds.</p></article>
+<noscript>JavaScript is off. Read all four outcomes below.</noscript>
+<details><summary>Compare all four outcomes</summary>
+<ol><li>Same ID alone. Both calls write, leaving two tickets.</li><li>Unique ID enforced. Only the retry writes, leaving one ticket.</li><li>Wait. The first call writes one ticket and the final check confirms it.</li><li>Final check fails. The database holds one ticket but the agent cannot confirm it.</li></ol></details>
+<details><summary>How the experiment works</summary><p>A Python client sends a real local HTTP request. The service pauses the first write until after the retry decision. A separate observer reads SQLite. Each scenario ran five times with the same counts. This ordering shows a possible failure and says nothing about its frequency. The agent follows fixed rules. No model chooses the action.</p></details>
+<footer><span>Khaled Ahmed · Agent recovery lab</span><span>Offline replay · No live requests</span></footer></main>
+<script>
+const rows=[[1, 2, 200, 2], [1, 1, 200, 1], [0, 1, 200, 1], [0, 1, 503, null]];
+const notes=[
+"The retry writes first. The original then writes a second ticket. Both calls used the same ID, but the database allowed both writes.",
+"The retry writes first. A unique index prevents the original from adding another ticket for this ID. Distinct requests still need distinct IDs.",
+"The original finishes before the second check. Waiting worked here because the original eventually committed. Another failure could leave no ticket.",
+"The final check returns HTTP 503. An independent observer sees one ticket. The agent needs a reliable status check before it can confirm success."
+];
+const buttons=Array.from(document.querySelectorAll('button'));
+function tickets(n){return n===null?'Unknown':n+' ticket'+(n===1?'':'s')}
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ const [mid,end,status,seen]=rows[i];
+ document.querySelector('article').innerHTML='<div class="pair"><div><small>Agent sees</small><strong>'+tickets(seen)+'</strong></div><div><small>Database holds</small><strong>'+tickets(end)+'</strong></div></div><small>What happened</small><p>'+notes[i]+'</p><div class="track">Tickets at first check · 0 &nbsp; / &nbsp; Before original finishes · '+mid+' &nbsp; / &nbsp; Final · '+end+'</div>';
+});
+</script></body></html>

@@ -1,0 +1,7 @@
+__pycache__/
+*.sqlite*
+.venv/
+.env*
+*.log
+my-*.json
+.DS_Store
